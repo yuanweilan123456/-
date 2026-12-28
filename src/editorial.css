@@ -195,10 +195,56 @@ html[lang='zh-CN'] .toolbox-heading h1 .hero-title-accent {
 
 .hero-tool-search,
 .hero-tool-search:focus-within {
-  border-color: #adc1b5;
-  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid #adc1b5;
+  border-radius: 10px;
   background: #fffefa;
-  box-shadow: none;
+  box-shadow: 0 8px 24px rgba(24, 49, 47, 0.05);
+}
+
+.hero-tool-search > svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.hero-tool-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 0;
+  color: #18312f;
+}
+
+.hero-tool-search input::placeholder {
+  color: #5b716b;
+}
+
+.hero-tool-search button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+:root[data-theme='dark'] .hero-tool-search,
+:root[data-theme='dark'] .hero-tool-search:focus-within {
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] .hero-tool-search input {
+  color: var(--text);
+}
+
+:root[data-theme='dark'] .hero-tool-search input::placeholder {
+  color: var(--muted);
+}
+
+:root[data-theme='dark'] .hero-tool-search > svg {
+  stroke: var(--muted);
 }
 
 .hero-tool-search:focus-within {
