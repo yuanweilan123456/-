@@ -220,7 +220,10 @@ test('bad files, invalid page ranges, cancellation, and route changes recover sa
   await expect(page.getByRole('alert')).toContainText('valid page numbers')
   await select(page, '/tools/pdf/word-to-pdf', longWordBytes, 'long.docx', docxMime)
   await page.locator('.converter-submit').click()
-  await page.getByRole('button', { name: 'Cancel conversion' }).click()
+  const cancelButton = page.getByRole('button', { name: 'Cancel conversion' })
+  await cancelButton.waitFor({ state: 'visible' })
+  // 立即触发点击，避免 Playwright 稳定性等待期间快速转换已完成导致按钮卸载
+  await cancelButton.dispatchEvent('click')
   await expect(page.locator('.converter-submit')).toContainText('Convert to PDF', { timeout: 30000 })
   await expect(page.locator('.converter-result')).toHaveCount(0)
   await page
