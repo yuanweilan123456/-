@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
     <section class="toolbox-heading" aria-labelledby="toolbox-title">
       <div class="toolbox-hero-copy">
         <p class="eyebrow">
-          {{ isZh ? '文件留在你的设备' : 'A SMALLER WAY TO GET FILES DONE' }}
+          {{ isZh ? '浏览器本地处理 · 无需上传 · 完全免费' : 'Browser-local · No uploads · Free to use' }}
         </p>
         <h1 id="toolbox-title">
           <template v-if="isZh">
@@ -133,7 +133,9 @@ onBeforeUnmount(() => {
             v-model="query"
             type="search"
             autocomplete="off"
-            :placeholder="isZh ? '试试“合并 PDF”' : 'Try “merge PDF”'"
+            :placeholder="
+              isZh ? '搜索工具，例如“合并 PDF”或“图片压缩”' : 'Search tools, e.g. “merge PDF” or “compress image”'
+            "
           />
           <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
           <button type="submit" :disabled="!quickTools.length">
@@ -143,7 +145,6 @@ onBeforeUnmount(() => {
         </form>
 
         <div class="hero-category-links" :aria-label="isZh ? '按类型浏览' : 'Browse by file type'">
-          <span>{{ isZh ? '按类型浏览' : 'Browse by type' }}</span>
           <RouterLink v-for="category in categoryOrder" :key="category" :to="`/tools/${category}`">
             {{ categoryCopy[category].title[language].replace(isZh ? '工具' : ' tools', '') }}
           </RouterLink>
@@ -164,61 +165,6 @@ onBeforeUnmount(() => {
           </li>
         </ul>
       </div>
-
-      <aside class="quick-start-panel" :aria-label="isZh ? '快速开始' : 'Quick start'">
-        <div class="quick-live-status">
-          <span aria-hidden="true"></span>
-          {{ isZh ? '从这里开始' : 'START HERE' }}
-        </div>
-        <header>
-          <div class="quick-start-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="3" width="7" height="7" rx="2" />
-              <rect x="14" y="3" width="7" height="7" rx="2" />
-              <rect x="3" y="14" width="7" height="7" rx="2" />
-              <rect x="14" y="14" width="7" height="7" rx="2" />
-            </svg>
-          </div>
-          <div>
-            <h2>
-              {{
-                query.trim()
-                  ? `${filteredTools.length} ${isZh ? '个匹配工具' : 'matching tools'}`
-                  : isZh
-                    ? '最常用的工具'
-                    : 'Most-used tools'
-              }}
-            </h2>
-          </div>
-        </header>
-
-        <div v-if="quickTools.length" class="quick-tool-list">
-          <RouterLink
-            v-for="(tool, index) in quickTools"
-            :key="tool.id"
-            :to="tool.path"
-            class="quick-tool-link"
-            :class="`tool-${tool.category}`"
-            :style="{ '--card-index': index }"
-          >
-            <span class="quick-tool-badge">{{ categoryMarks[tool.category] }}</span>
-            <span
-              ><strong>{{ tool.title[language] }}</strong
-              ><small>{{ tool.description[language] }}</small></span
-            >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </RouterLink>
-        </div>
-        <div v-else class="quick-empty">
-          <strong>{{ isZh ? '没有匹配的工具' : 'No matching tool yet' }}</strong>
-          <button type="button" @click="clearFilters">{{ isZh ? '查看全部工具' : 'View all tools' }}</button>
-        </div>
-
-        <button class="quick-panel-footer" type="button" @click="scrollToDirectory">
-          <span>{{ isZh ? `浏览全部 ${tools.length} 个工具` : `Explore all ${tools.length} tools` }}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-        </button>
-      </aside>
     </section>
 
     <section v-if="hasPersonalShelf" class="personal-shelf" :aria-label="isZh ? '我的工具' : 'Your tools'">
