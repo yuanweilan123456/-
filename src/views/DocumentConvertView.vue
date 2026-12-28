@@ -111,6 +111,8 @@ function clearOutput() {
 }
 function cancelConversion() {
   controller?.abort()
+  controller = undefined
+  busy.value = false
   clearOutput()
 }
 function reset() {
@@ -156,7 +158,7 @@ async function convert() {
     const result = await convertDocument(file.value, props.type, { ...options.value }, run.signal, (value) => {
       progress.value = value
     })
-    if (run.signal.aborted) return
+    if (run.signal.aborted || controller !== run) return
     output.value = result
     if (result.preview) previewUrl.value = URL.createObjectURL(result.preview)
     downloadUrl.value = URL.createObjectURL(resultToBlob(result.result)!)
@@ -337,13 +339,25 @@ onBeforeUnmount(reset)
         </fieldset>
         <p class="converter-notice">{{ notice }}</p>
         <button
+          v-if="busy"
+          key="cancel"
+          class="primary-button converter-submit"
+          type="button"
+          @click="cancelConversion"
+        >
+          {{ zh ? '取消转换' : 'Cancel conversion' }}
+          <span aria-hidden="true">×</span>
+        </button>
+        <button
+          v-else
+          key="convert"
           class="primary-button converter-submit"
           type="button"
           :disabled="!file"
-          @click="busy ? cancelConversion() : convert()"
+          @click="convert"
         >
-          {{ busy ? (zh ? '取消转换' : 'Cancel conversion') : tool.action[language] }}
-          <span aria-hidden="true">{{ busy ? '×' : '→' }}</span>
+          {{ tool.action[language] }}
+          <span aria-hidden="true">→</span>
         </button>
         <p class="converter-local">
           {{ zh ? '文件与密码只在此浏览器中处理。' : 'Files and passwords stay in this browser.' }}
