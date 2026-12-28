@@ -394,8 +394,8 @@ export function getToolPageContent(tool: ToolDefinition, language: 'en' | 'zh') 
   return {
     seoTitle: isZh ? `${tool.title.zh}在线免费使用｜FileTools` : `${tool.title.en} online – free & private | FileTools`,
     seoDescription: isZh
-      ? `${tool.description.zh}免费在浏览器本地完成，无需注册或上传文件。`
-      : `${tool.description.en} Free browser-local processing with no uploads or sign-up.`,
+      ? `${tool.description.zh}免费在浏览器本地完成，无需注册或上传文件，处理完成后即可直接下载。`
+      : `${tool.description.en} Free, private browser-local processing with instant download, no uploads, and no sign-up required.`,
     steps: isZh
       ? [source, `点击“${tool.action.zh}”并等待浏览器完成处理`, '检查结果并下载到你的设备']
       : [

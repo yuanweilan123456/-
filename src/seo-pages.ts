@@ -100,41 +100,133 @@ const staticPages: LocalizedStaticPage[] = [
     path: '/tools/image/studio',
     pageType: 'tool',
     en: {
-      title: 'Image tools – FileTools',
-      description: 'Compress, convert, and resize images locally in your browser with no sign-up or uploads.',
+      title: 'Image Studio – Compress, Convert & Resize Locally | FileTools',
+      description:
+        'Compress, convert, resize, rotate, and flip JPG, PNG, and WebP images right in your browser. Batch process locally with instant download, no uploads, and no sign-up.',
       heading: 'Private image processing in your browser',
       lead: 'Compress, convert, resize, rotate, and flip JPG, PNG, and WebP images without uploading them.',
+      sections: [
+        {
+          heading: 'Supported image workflows',
+          paragraphs: [
+            'Drop one or several JPG, PNG, or WebP files into the workspace to adjust quality, switch output format, resize proportionally by target width, or rotate and flip orientation in one pass.',
+          ],
+          items: [
+            'Compress oversized photos for emails, websites, and online forms while reviewing the resulting file size.',
+            'Convert images between JPG, PNG, and WebP depending on whether you need transparency or smaller downloads.',
+            'Resize, rotate, or flip screenshots and scans without sending personal images to a remote server.',
+          ],
+        },
+        {
+          heading: 'Browser-local privacy and limits',
+          paragraphs: [
+            'All encoding runs directly on your device using browser canvas capabilities and a local worker. Source files are never uploaded to FileTools servers. Very large multi-image batches depend on available device memory.',
+          ],
+        },
+        {
+          heading: 'Before using the exported files',
+          paragraphs: [
+            'Always open the downloaded images and zoom in to check sharpness, text clarity, and transparent backgrounds before deleting originals. PNG is recommended when lossless crisp edges matter; WebP or JPG usually gives smaller files for photographs.',
+          ],
+        },
+      ],
     },
     zh: {
-      title: '图片处理工具｜FileTools',
-      description: '在浏览器本地压缩、转换和调整图片，无需注册，不上传图片。',
+      title: '图片处理工作台｜本地压缩、转换与调整｜FileTools',
+      description:
+        '在浏览器本地批量压缩、转换、调整尺寸、旋转和翻转 JPG、PNG 与 WebP 图片。无需注册，不上传文件，处理完成后即可直接下载。',
       heading: '在浏览器本地处理图片',
       lead: '无需上传即可压缩、转换、调整、旋转和翻转 JPG、PNG 与 WebP 图片。',
+      sections: [
+        {
+          heading: '支持的图片处理流程',
+          paragraphs: [
+            '拖拽或选择一张或多张 JPG、PNG、WebP 图片，在同一工作台内一次性调整压缩质量、输出格式、目标宽度以及旋转和翻转方向。',
+          ],
+          items: [
+            '为邮件、网页和在线表单压缩大尺寸照片，并对比处理前后的文件体积。',
+            '根据是否需要透明背景或更小体积，在 JPG、PNG 和 WebP 之间自由转换。',
+            '无需上传到远程服务器，直接在设备本地调整尺寸、旋转或翻转截图与扫描件。',
+          ],
+        },
+        {
+          heading: '本地隐私与性能限制',
+          paragraphs: [
+            '所有编码均通过浏览器能力在你的设备上本地完成，源文件不会上传到 FileTools 服务器。超大批量图片处理速度取决于设备可用内存。',
+          ],
+        },
+        {
+          heading: '使用导出文件前请检查',
+          paragraphs: [
+            '删除原图前请先打开导出文件并放大检查清晰度、文字边缘和透明背景。需要无损锐利边缘时建议使用 PNG，照片类图片通常更适合 WebP 或 JPG。',
+          ],
+        },
+      ],
     },
   },
   {
     path: '/guides',
     pageType: 'page',
     en: {
-      title: 'File processing guides – FileTools',
-      description: 'Practical steps, format limits, and privacy advice for common image, PDF, Word, and PPT tasks.',
+      title: 'File Processing Guides – PDF, Images, Word & Data | FileTools',
+      description:
+        'Step-by-step guides, format trade-offs, troubleshooting checklists, and privacy tips for everyday PDF, image, Word, PowerPoint, ZIP, CSV, and JSON tasks in your browser.',
       heading: 'Understand the task, then choose the tool',
       lead: 'Practical guides for common file tasks, browser limitations, and private local processing.',
+      sections: [
+        {
+          heading: 'Pick the right guide by file type',
+          paragraphs: [
+            'Each guide walks through a concrete workflow, explains what browser-local processing can and cannot preserve, and ends with a quick checklist so you can verify the output before sharing or deleting the original.',
+          ],
+          items: [
+            'PDF workflows: merge files in order, split individual pages, extract text, or convert Word and images cleanly.',
+            'Image workflows: balance dimensions, format, and quality when compressing photos for web pages and forms.',
+            'Document, archive, and data workflows: understand DOCX-to-HTML limits, build ZIP archives, and format CSV or JSON safely.',
+          ],
+        },
+        {
+          heading: 'How to get cleaner results in the browser',
+          paragraphs: [
+            'Keep a copy of the original file, avoid mixing unrelated page orientations when possible, and check encrypted or scanned PDFs before choosing an editable-text mode. All guides link straight to the matching free browser tool with no sign-up required.',
+          ],
+        },
+      ],
     },
     zh: {
-      title: '文件处理指南｜FileTools',
-      description: '了解图片、PDF、Word 和 PPT 常见任务的处理步骤、格式限制和隐私建议。',
+      title: '文件处理指南｜PDF、图片、Word 与数据教程｜FileTools',
+      description:
+        '涵盖 PDF、图片、Word、PPT、ZIP、CSV 与 JSON 常见任务的实用步骤、格式取舍、排查清单与浏览器本地隐私建议。',
       heading: '先理解方法，再选择工具',
       lead: '了解常见文件任务、浏览器限制和本地处理方式。',
+      sections: [
+        {
+          heading: '按文件类型选择对应指南',
+          paragraphs: [
+            '每篇指南都围绕一个真实任务展开，明确说明浏览器本地处理能保留什么、有哪些限制，并提供下载前检查清单。',
+          ],
+          items: [
+            'PDF 流程：按顺序合并、逐页拆分、提取文字，以及 Word/图片与 PDF 互转。',
+            '图片流程：在尺寸、格式和压缩质量之间取得平衡，适合网页与在线表单。',
+            '文档、压缩包与数据流程：了解 DOCX 转 HTML 限制、创建 ZIP 压缩包与 CSV/JSON 转换技巧。',
+          ],
+        },
+        {
+          heading: '如何在浏览器中获得更好的处理结果',
+          paragraphs: [
+            '建议先保留源文件副本；遇到加密或扫描版 PDF 时，先确认是否适合可编辑文字模式。所有指南均直链对应的免费本地工具，无需注册。',
+          ],
+        },
+      ],
     },
   },
   {
     path: '/faq',
     pageType: 'page',
     en: {
-      title: 'FAQ – FileTools',
+      title: 'FAQ – Privacy, File Limits & Browser Support | FileTools',
       description:
-        'Learn how FileTools local processing works, what files are supported, and which browser limits apply.',
+        'Get clear answers on how FileTools processes PDFs, images, DOCX, and data locally in your browser without uploads, supported formats, mobile compatibility, and testing.',
       heading: 'Common questions, answered clearly',
       lead: 'Learn how local processing works, what browsers support, and when to use each tool.',
       sections: [
@@ -382,7 +474,8 @@ const staticPages: LocalizedStaticPage[] = [
     pageType: 'page',
     en: {
       title: 'Privacy policy – FileTools',
-      description: 'Learn how FileTools handles files, privacy preferences, and Google AdSense advertising.',
+      description:
+        'Read how FileTools keeps selected files on your device with no server uploads, stores theme and language preferences locally, and handles Google AdSense cookies.',
       heading: 'Privacy policy',
       lead: 'FileTools is designed to process files on your device and does not upload or store user file contents.',
       links: [
@@ -459,7 +552,8 @@ const staticPages: LocalizedStaticPage[] = [
     pageType: 'page',
     en: {
       title: 'Terms of use – FileTools',
-      description: 'Usage scope, responsibility boundaries, and browser compatibility for FileTools.',
+      description:
+        'Review permitted uses, browser-local tool limitations, responsibility boundaries, and result-checking guidance before relying on files created with FileTools.',
       heading: 'Terms of use',
       lead: 'Only process files that you have the right to use. Results and compatibility may vary by file and device.',
       links: [{ name: 'Contact and feedback', path: '/contact' }],
