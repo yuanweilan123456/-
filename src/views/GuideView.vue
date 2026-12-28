@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import AdSlot from '../components/AdSlot.vue'
 import { categoryCopy } from '../features/tools/catalog'
 import { getGuide, guides } from '../guide-content'
 import { getGuideDetails } from '../guide-details'
@@ -109,6 +110,8 @@ const relatedGuides = computed(() => {
           </details>
         </div>
       </section>
+
+      <AdSlot placement="guide" format="auto" :min-height="140" />
 
       <section v-if="relatedGuides.length" class="guide-related-section" aria-labelledby="related-guides-title">
         <header>

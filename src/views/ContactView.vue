@@ -5,6 +5,10 @@ import { RouterLink } from 'vue-router'
 
 const { locale } = useI18n()
 const isZh = computed(() => locale.value === 'zh')
+const contactEmail = computed(() => {
+  const value = import.meta.env.VITE_CONTACT_EMAIL
+  return typeof value === 'string' ? value.trim() : ''
+})
 const content = computed(() =>
   isZh.value
     ? {
@@ -103,6 +107,9 @@ const content = computed(() =>
           rel="noopener noreferrer"
           >{{ content.open }}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        </a>
+        <a v-if="contactEmail" class="secondary-button" :href="`mailto:${contactEmail}`">
+          {{ isZh ? `邮件联系：${contactEmail}` : `Email: ${contactEmail}` }}
         </a>
         <RouterLink class="secondary-button" to="/privacy">{{ content.privacy }}</RouterLink>
         <p>{{ content.note }}</p>

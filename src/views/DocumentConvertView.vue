@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import AdSlot from '../components/AdSlot.vue'
 import { getTool, tools } from '../features/tools/catalog'
 import { getToolPageContent } from '../features/tools/content'
 import { resultToBlob } from '../features/tools/result'
@@ -381,6 +382,7 @@ onBeforeUnmount(reset)
         </ul>
       </details>
     </section>
+    <AdSlot placement="tool" format="auto" :min-height="120" />
     <section class="related-tools">
       <h2>{{ zh ? '继续处理你的文件' : 'Keep your workflow moving' }}</h2>
       <div class="related-tool-grid">

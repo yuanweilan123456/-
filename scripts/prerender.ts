@@ -154,12 +154,12 @@ function lastModifiedDate() {
 }
 
 function renderSitemap(pages: SeoPageDefinition[]) {
-  const lastmod = lastModifiedDate()
+  const fallbackLastmod = lastModifiedDate()
   const entries = pages
-    .map(
-      (page) =>
-        `  <url>\n    <loc>${escapeHtml(canonicalUrl(page.path))}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`,
-    )
+    .map((page) => {
+      const lastmod = page.dateModified || fallbackLastmod
+      return `  <url>\n    <loc>${escapeHtml(canonicalUrl(page.path))}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
+    })
     .join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`
 }

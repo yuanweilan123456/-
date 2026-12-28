@@ -14,7 +14,7 @@ const content = computed(() => {
           eyebrow: 'FILETOOLS / 隐私',
           title: '隐私政策',
           intro: '本政策说明 FileTools 当前如何处理你选择的文件、界面偏好和广告服务。',
-          updated: '最后更新：2026 年 9 月 19 日',
+          updated: '最后更新：2026 年 12 月 28 日',
           back: '返回工具',
           sections: [
             {
@@ -34,9 +34,10 @@ const content = computed(() => {
             {
               heading: 'Google 广告 Cookie 与第三方服务',
               body: [
-                '网站已加载 Google AdSense 脚本用于网站验证；在网站通过审核并启用广告后，页面可能展示 Google 提供的广告。包括 Google 在内的第三方供应商会使用 Cookie，根据用户此前访问本网站或其他网站的情况投放广告。',
+                '本网站使用 Google AdSense 展示广告以支持免费工具的持续维护。包括 Google 在内的第三方供应商会使用 Cookie 或类似技术，根据用户此前访问本网站或其他网站的情况投放广告。',
                 'Google 使用广告 Cookie，使其及其合作伙伴可以根据用户对本网站或互联网上其他网站的访问情况投放广告。用户可以访问 Google 广告设置，选择退出个性化广告。',
-                'FileTools 不会把你选择的图片、PDF、DOCX 或 PPTX 文件内容发送给 FileTools 服务器或 Google。正式展示广告前，应根据广告服务和访问者所在地区完成必要的隐私同意设置。',
+                '针对欧洲经济区、英国、瑞士及部分适用隐私法规的地区，我们会通过经认证的隐私同意管理消息（CMP / Google Privacy & messaging）向访问者征询必要的广告与 Cookie 同意。',
+                'FileTools 不会把你选择的图片、PDF、DOCX 或 PPTX 文件内容发送给 FileTools 服务器或 Google 广告系统。',
               ],
               links: [
                 { label: 'Google 广告设置', href: 'https://adssettings.google.com/' },
@@ -61,7 +62,7 @@ const content = computed(() => {
           title: 'Privacy policy',
           intro:
             'This policy explains how FileTools currently handles your files, interface preferences, and advertising services.',
-          updated: 'Last updated: September 19, 2026',
+          updated: 'Last updated: December 28, 2026',
           back: 'Back to tools',
           sections: [
             {
@@ -81,9 +82,10 @@ const content = computed(() => {
             {
               heading: 'Google advertising cookies and third parties',
               body: [
-                'The site loads the Google AdSense script for site verification. After the site is approved and ads are enabled, pages may display advertising provided by Google. Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites.',
+                'This site uses Google AdSense to display ads and support the ongoing maintenance of these free tools. Third-party vendors, including Google, use cookies or similar technologies to serve ads based on a user’s prior visits to this website or other websites.',
                 'Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and other sites on the Internet. Users can visit Google Ads Settings to opt out of personalized advertising.',
-                'FileTools does not send the contents of selected images, PDFs, DOCX files, or PPTX files to FileTools servers or Google. Before serving ads, required consent settings should be completed based on the advertising service and visitor location.',
+                'For visitors in the European Economic Area, the United Kingdom, Switzerland, and other regions with applicable privacy regulations, consent choices for advertising and cookies are managed through a certified consent management platform (CMP / Google Privacy & messaging).',
+                'FileTools does not send the contents of selected images, PDFs, DOCX files, or PPTX files to FileTools servers or Google advertising systems.',
               ],
               links: [
                 { label: 'Google Ads Settings', href: 'https://adssettings.google.com/' },
@@ -110,7 +112,7 @@ const content = computed(() => {
         eyebrow: 'FILETOOLS / 条款',
         title: '使用条款',
         intro: '使用 FileTools 即表示你理解并接受以下使用范围和责任边界。',
-        updated: '最后更新：2026 年 9 月 19 日',
+        updated: '最后更新：2026 年 12 月 28 日',
         back: '返回工具',
         sections: [
           { heading: '允许的使用', body: ['请只处理你有权使用的文件，并遵守适用的法律、平台规则和第三方权利。'] },
@@ -131,7 +133,7 @@ const content = computed(() => {
         eyebrow: 'FILETOOLS / TERMS',
         title: 'Terms of use',
         intro: 'By using FileTools, you understand and accept the following scope and responsibility boundaries.',
-        updated: 'Last updated: September 19, 2026',
+        updated: 'Last updated: December 28, 2026',
         back: 'Back to tools',
         sections: [
           {

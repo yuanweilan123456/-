@@ -2,6 +2,7 @@ import { guides } from './guide-content'
 import { getGuideDetails } from './guide-details'
 import { categoryCopy, categoryOrder, getToolByPath, tools } from './features/tools/catalog'
 import { categoryPageContent, getToolPageContent } from './features/tools/content'
+import { toolEditorial } from './features/tools/editorial'
 import type { ToolCategory } from './features/tools/types'
 import type { SeoContent, SeoLink } from './seo'
 
@@ -408,8 +409,8 @@ const staticPages: LocalizedStaticPage[] = [
         {
           heading: 'Google advertising cookies',
           paragraphs: [
-            'Third-party vendors, including Google, use cookies to serve ads based on a user’s prior visits to this website or other websites. Google advertising cookies enable Google and its partners to serve ads based on visits to sites on the Internet.',
-            'Users can visit Google Ads Settings to opt out of personalized advertising. FileTools does not send selected file contents to Google.',
+            'This site uses Google AdSense to display ads and support ongoing maintenance. Third-party vendors, including Google, use cookies or similar technologies to serve ads based on a user’s prior visits to this website or other websites. Google advertising cookies enable Google and its partners to serve ads based on visits to sites on the Internet.',
+            'Users can visit Google Ads Settings to opt out of personalized advertising. For visitors in the EEA, UK, Switzerland, and other regulated regions, consent choices are managed through a certified CMP (Google Privacy & messaging). FileTools does not send selected file contents to Google.',
           ],
         },
         {
@@ -442,8 +443,8 @@ const staticPages: LocalizedStaticPage[] = [
         {
           heading: 'Google 广告 Cookie',
           paragraphs: [
-            '包括 Google 在内的第三方供应商会使用 Cookie，根据用户此前访问本网站或其他网站的情况投放广告。Google 广告 Cookie 使 Google 及其合作伙伴能够根据用户对互联网站点的访问投放广告。',
-            '用户可以访问 Google 广告设置退出个性化广告。FileTools 不会把所选文件内容发送给 Google。',
+            '本网站使用 Google AdSense 展示广告以支持免费工具持续维护。包括 Google 在内的第三方供应商会使用 Cookie 或类似技术，根据用户此前访问本网站或其他网站的情况投放广告。Google 广告 Cookie 使 Google 及其合作伙伴能够根据用户对互联网站点的访问投放广告。',
+            '用户可以访问 Google 广告设置退出个性化广告。针对欧洲经济区、英国、瑞士及其他适用隐私法规的地区，我们通过经认证的 CMP（Google Privacy & messaging）征询必要同意。FileTools 不会把所选文件内容发送给 Google。',
           ],
         },
         {
@@ -531,6 +532,7 @@ export function getSeoPage(path: string, language: SeoLanguage = 'en'): SeoPageD
       heading: tool.title[language],
       lead: tool.description[language],
       pageType: 'tool',
+      dateModified: toolEditorial[tool.id]?.reviewed,
       breadcrumbs,
       links: tools
         .filter((item) => item.category === tool.category && item.id !== tool.id)
@@ -576,6 +578,7 @@ export function getSeoPage(path: string, language: SeoLanguage = 'en'): SeoPageD
       pageType: 'category',
       breadcrumbs: categoryBreadcrumbs(category, language),
       items: categoryTools.map((item) => ({ name: item.title[language], path: item.path })),
+      faqs: localized.faq,
       links: categoryTools.map((item) => ({ name: item.title[language], path: item.path })),
       sections: [
         { heading: localized.overviewTitle, paragraphs: [localized.overview] },
@@ -599,6 +602,7 @@ export function getSeoPage(path: string, language: SeoLanguage = 'en'): SeoPageD
       lead: content.intro,
       pageType: 'article',
       dateModified: details?.reviewed,
+      faqs: localizedDetails?.questions,
       breadcrumbs: [
         { name: language === 'zh' ? '全部工具' : 'All tools', path: '/' },
         { name: language === 'zh' ? '使用指南' : 'Guides', path: '/guides' },
@@ -648,8 +652,14 @@ export function getSeoPage(path: string, language: SeoLanguage = 'en'): SeoPageD
   }
 
   if (pathname === '/') {
+    const featuredIds = ['word-to-pdf', 'pdf-to-word', 'pdf-merge', 'image-compress', 'pdf-to-images', 'images-to-pdf']
+    const featuredLinks = featuredIds
+      .map((id) => tools.find((item) => item.id === id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item))
+      .map((item) => ({ name: item.title[language], path: item.path }))
     page.items = tools.map((item) => ({ name: item.title[language], path: item.path }))
     page.links = [
+      ...featuredLinks,
       ...categoryOrder.map((item) => ({
         name: categoryCopy[item].title[language],
         path: `/tools/${item}`,
@@ -658,6 +668,13 @@ export function getSeoPage(path: string, language: SeoLanguage = 'en'): SeoPageD
       { name: language === 'zh' ? '质量与测试' : 'Quality and testing', path: '/how-we-test' },
       { name: language === 'zh' ? '联系与反馈' : 'Contact and feedback', path: '/contact' },
     ]
+  } else if (pathname === '/faq') {
+    page.faqs = (localized.sections ?? [])
+      .filter((section) => section.paragraphs?.length)
+      .map((section) => ({
+        question: section.heading,
+        answer: section.paragraphs!.join(' '),
+      }))
   } else if (pathname === '/tools/image/studio') {
     page.breadcrumbs = [
       { name: language === 'zh' ? '全部工具' : 'All tools', path: '/' },

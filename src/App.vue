@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { useToolPrefs } from './composables/useToolPrefs'
 import { updateSeo, type SeoContent } from './seo'
 import { getSeoPage } from './seo-pages'
 import { categoryCopy, categoryOrder } from './features/tools/catalog'
@@ -11,6 +12,9 @@ const route = useRoute()
 const isDark = ref(false)
 const mainRef = ref<HTMLElement | null>(null)
 const mobileMenuRef = ref<HTMLDetailsElement | null>(null)
+const isScrolled = ref(false)
+const showBackToTop = ref(false)
+const { recordToolByPath } = useToolPrefs()
 
 const themeIconLabel = computed(() => (isDark.value ? t('nav.themeLight') : t('nav.themeDark')))
 
@@ -47,11 +51,28 @@ function focusMainContent() {
   nextTick(() => mainRef.value?.focus())
 }
 
+function handleScroll() {
+  const y = window.scrollY
+  isScrolled.value = y > 16
+  showBackToTop.value = y > 480
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
 onMounted(() => {
   const savedTheme = window.localStorage.getItem('filetools-theme')
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
   applyTheme(savedTheme === 'dark' || (savedTheme === null && prefersDark))
   document.documentElement.lang = locale.value === 'zh' ? 'zh-CN' : 'en'
+  recordToolByPath(route.path)
+  handleScroll()
+  window.addEventListener('scroll', handleScroll, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', handleScroll)
 })
 
 watch(locale, (value) => {
@@ -64,6 +85,7 @@ watch(
   () => route.fullPath,
   async () => {
     if (mobileMenuRef.value) mobileMenuRef.value.open = false
+    recordToolByPath(route.path)
     await nextTick()
     mainRef.value?.focus()
   },
@@ -73,7 +95,7 @@ watch(
 <template>
   <div class="app-shell">
     <a class="skip-link" href="#main-content" @click="focusMainContent">{{ t('a11y.skipToContent') }}</a>
-    <div class="header-bar">
+    <div class="header-bar" :class="{ 'is-scrolled': isScrolled }">
       <header class="site-header">
         <RouterLink class="brand" to="/" :aria-label="t('a11y.home')">
           <span class="brand-mark" aria-hidden="true">
@@ -194,5 +216,18 @@ watch(
         <div class="footer-copy">{{ t('footer.copyright') }}</div>
       </div>
     </footer>
+
+    <Transition name="back-to-top">
+      <button
+        v-if="showBackToTop"
+        class="back-to-top-button"
+        type="button"
+        :aria-label="locale === 'zh' ? '返回顶部' : 'Back to top'"
+        :title="locale === 'zh' ? '返回顶部' : 'Back to top'"
+        @click="scrollToTop"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+      </button>
+    </Transition>
   </div>
 </template>

@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import AdSlot from '../components/AdSlot.vue'
 import { categoryCopy, tools } from '../features/tools/catalog'
 import { getToolEditorial, toolEditorial } from '../features/tools/editorial'
 
@@ -210,6 +211,8 @@ const relatedTools = computed(() =>
         <RouterLink to="/how-we-test">{{ isZh ? '查看测试方法' : 'How we test' }}</RouterLink>
       </div>
     </aside>
+
+    <AdSlot placement="tool" format="auto" :min-height="120" />
 
     <section class="related-tools" aria-labelledby="related-image-tools-title">
       <div class="section-heading compact-heading">

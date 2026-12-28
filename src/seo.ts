@@ -5,17 +5,24 @@ export type SeoLink = {
   path: string
 }
 
+export type SeoFaq = {
+  question: string
+  answer: string
+}
+
 export type SeoContent = {
   title: string
   description: string
   pageType?: SeoPageType
   breadcrumbs?: SeoLink[]
   items?: SeoLink[]
+  faqs?: SeoFaq[]
   index?: boolean
   dateModified?: string
 }
 
 export const SITE_URL = 'https://file-tools.xyz'
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.svg`
 
 function setMeta(name: string, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[name="${name}"]`)
@@ -55,6 +62,8 @@ export function buildStructuredData(content: SeoContent, canonical: string, lang
   }
   if (content.pageType === 'article') {
     webPage.headline = content.title.replace(/\s*[|｜].*$/, '')
+    webPage.mainEntityOfPage = { '@type': 'WebPage', '@id': `${canonical}#webpage` }
+    webPage.image = DEFAULT_OG_IMAGE
     webPage.author = { '@type': 'Organization', name: 'FileTools', url: `${SITE_URL}/how-we-test` }
     webPage.publisher = {
       '@type': 'Organization',
@@ -67,12 +76,21 @@ export function buildStructuredData(content: SeoContent, canonical: string, lang
 
   if (content.pageType === 'home') {
     graph.push({
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'FileTools',
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/favicon.svg`,
+      sameAs: ['https://github.com/yuanweilan123456/-'],
+    })
+    graph.push({
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: 'FileTools',
       alternateName: 'Private browser file tools',
-      image: `${SITE_URL}/favicon.svg`,
+      image: DEFAULT_OG_IMAGE,
+      publisher: { '@id': `${SITE_URL}/#organization` },
       description: content.description,
       inLanguage: ['en', 'zh-CN'],
     })
@@ -120,6 +138,21 @@ export function buildStructuredData(content: SeoContent, canonical: string, lang
     })
   }
 
+  if (content.faqs?.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: content.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    })
+  }
+
   graph.push(webPage)
   return { '@context': 'https://schema.org', '@graph': graph }
 }
@@ -142,15 +175,18 @@ export function updateSeo(content: SeoContent) {
   document.title = content.title
   setMeta('description', content.description)
   setMeta('robots', content.index === false ? 'noindex,follow' : 'index,follow,max-image-preview:large')
-  setMeta('twitter:card', 'summary')
+  setMeta('twitter:card', 'summary_large_image')
   setMeta('twitter:title', content.title)
   setMeta('twitter:description', content.description)
+  setMeta('twitter:image', DEFAULT_OG_IMAGE)
   setProperty('og:title', content.title)
   setProperty('og:description', content.description)
   setProperty('og:type', content.pageType === 'article' ? 'article' : 'website')
   setProperty('og:site_name', 'FileTools')
   setProperty('og:locale', locale)
   setProperty('og:url', canonical)
+  setProperty('og:image', DEFAULT_OG_IMAGE)
+  setProperty('og:image:alt', 'FileTools — Private browser-local file tools')
 
   let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
   if (!canonicalLink) {

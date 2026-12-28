@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import JSZip from 'jszip'
 import { useI18n } from 'vue-i18n'
 import { RouterLink } from 'vue-router'
+import AdSlot from '../components/AdSlot.vue'
 import { createZip, extractZip } from '../features/archives/archive-tools'
 import { csvTextToJson, formatJson, jsonTextToCsv } from '../features/data/data-tools'
 import { docxToHtml, docxToText, textToDocx } from '../features/documents/document-tools'
@@ -463,7 +464,9 @@ async function run() {
         <div class="batch-result-list">
           <div v-for="item in batchResults" :key="item.filename">
             <span>{{ item.filename }}</span
-            ><button type="button" @click="download(item)">{{ isZh ? '下载' : 'Download' }}</button>
+            ><button type="button" @click="download(item)">
+              {{ isZh ? '下载' : 'Download' }}
+            </button>
           </div>
         </div>
       </section>
@@ -571,6 +574,8 @@ async function run() {
         </RouterLink>
       </div>
     </section>
+
+    <AdSlot placement="tool" format="auto" :min-height="120" />
 
     <section v-if="relatedTools.length" class="related-tools" aria-labelledby="related-tools-title">
       <div class="section-heading compact-heading">

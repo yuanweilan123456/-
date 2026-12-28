@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRouter } from 'vue-router'
+import AdSlot from '../components/AdSlot.vue'
+import { useToolPrefs } from '../composables/useToolPrefs'
 import { categoryCopy, categoryOrder, tools } from '../features/tools/catalog'
 import type { ToolCategory, ToolDefinition } from '../features/tools/types'
 import { getSeoPage } from '../seo-pages'
@@ -10,6 +12,11 @@ const { locale, t } = useI18n()
 const router = useRouter()
 const query = ref('')
 const activeCategory = ref<ToolCategory | 'all'>('all')
+const heroSearchRef = ref<HTMLInputElement | null>(null)
+const { getFavoriteTools, getRecentTools, isFavorite, toggleFavorite, clearRecent } = useToolPrefs()
+const favoriteTools = computed(() => getFavoriteTools())
+const recentTools = computed(() => getRecentTools())
+const hasPersonalShelf = computed(() => favoriteTools.value.length > 0 || recentTools.value.length > 0)
 const isZh = computed(() => locale.value === 'zh')
 const language = computed(() => (isZh.value ? 'zh' : 'en'))
 const homeSections = computed(() => getSeoPage('/', language.value)?.sections ?? [])
@@ -66,6 +73,27 @@ async function selectCategory(category: ToolCategory | 'all') {
   await nextTick()
   scrollToDirectory()
 }
+
+function handleShortcut(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  const isTyping = target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault()
+    heroSearchRef.value?.focus()
+    heroSearchRef.value?.select()
+  } else if (event.key === '/' && !isTyping && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault()
+    heroSearchRef.value?.focus()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleShortcut)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleShortcut)
+})
 </script>
 
 <template>
@@ -101,11 +129,13 @@ async function selectCategory(category: ToolCategory | 'all') {
           <label class="visually-hidden" for="hero-tool-query">{{ isZh ? '搜索文件工具' : 'Search file tools' }}</label>
           <input
             id="hero-tool-query"
+            ref="heroSearchRef"
             v-model="query"
             type="search"
             autocomplete="off"
             :placeholder="isZh ? '试试“合并 PDF”' : 'Try “merge PDF”'"
           />
+          <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
           <button type="submit" :disabled="!quickTools.length">
             {{ isZh ? '打开' : 'Open' }}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
@@ -189,6 +219,35 @@ async function selectCategory(category: ToolCategory | 'all') {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
         </button>
       </aside>
+    </section>
+
+    <section v-if="hasPersonalShelf" class="personal-shelf" :aria-label="isZh ? '我的工具' : 'Your tools'">
+      <div v-if="favoriteTools.length" class="shelf-group">
+        <div class="shelf-header">
+          <span class="shelf-label">{{ isZh ? '已收藏' : 'PINNED' }}</span>
+          <span class="shelf-count">{{ favoriteTools.length }}</span>
+        </div>
+        <div class="shelf-pills">
+          <RouterLink v-for="tool in favoriteTools" :key="`fav-${tool.id}`" :to="tool.path" class="shelf-pill is-fav">
+            <span class="shelf-dot" aria-hidden="true">★</span>
+            <span>{{ tool.title[language] }}</span>
+          </RouterLink>
+        </div>
+      </div>
+      <div v-if="recentTools.length" class="shelf-group">
+        <div class="shelf-header">
+          <span class="shelf-label">{{ isZh ? '最近使用' : 'RECENT' }}</span>
+          <button class="shelf-clear" type="button" @click="clearRecent">
+            {{ isZh ? '清空' : 'Clear' }}
+          </button>
+        </div>
+        <div class="shelf-pills">
+          <RouterLink v-for="tool in recentTools" :key="`rec-${tool.id}`" :to="tool.path" class="shelf-pill">
+            <span class="shelf-badge">{{ categoryMarks[tool.category] }}</span>
+            <span>{{ tool.title[language] }}</span>
+          </RouterLink>
+        </div>
+      </div>
     </section>
 
     <section class="popular-tools" aria-labelledby="popular-tools-title">
@@ -299,10 +358,35 @@ async function selectCategory(category: ToolCategory | 'all') {
               :style="{ '--card-index': index }"
             >
               <div class="tool-card-top">
-                <span class="tool-type">{{ tool.badge }}</span
-                ><span class="tool-arrow" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10" /></svg
-                ></span>
+                <span class="tool-type">{{ tool.badge }}</span>
+                <div class="tool-card-controls">
+                  <button
+                    class="tool-fav-button"
+                    :class="{ active: isFavorite(tool.id) }"
+                    type="button"
+                    :aria-pressed="isFavorite(tool.id)"
+                    :aria-label="
+                      isFavorite(tool.id)
+                        ? isZh
+                          ? `取消收藏 ${tool.title.zh}`
+                          : `Unpin ${tool.title.en}`
+                        : isZh
+                          ? `收藏 ${tool.title.zh}`
+                          : `Pin ${tool.title.en}`
+                    "
+                    :title="isFavorite(tool.id) ? (isZh ? '取消收藏' : 'Unpin') : isZh ? '收藏工具' : 'Pin tool'"
+                    @click.prevent.stop="toggleFavorite(tool.id)"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="m12 3.5 2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.77l-5.2 2.74.99-5.79-4.21-4.1 5.82-.85L12 3.5Z"
+                      />
+                    </svg>
+                  </button>
+                  <span class="tool-arrow" aria-hidden="true"
+                    ><svg viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10" /></svg
+                  ></span>
+                </div>
               </div>
               <h4>{{ tool.title[language] }}</h4>
               <p>{{ tool.description[language] }}</p>
@@ -317,6 +401,8 @@ async function selectCategory(category: ToolCategory | 'all') {
         <button type="button" @click="clearFilters">{{ isZh ? '清除筛选' : 'Clear filters' }}</button>
       </div>
     </section>
+
+    <AdSlot placement="home" format="horizontal" :min-height="120" />
 
     <section id="why" class="trust-section toolbox-principles" aria-labelledby="toolbox-principles-title">
       <div class="section-heading trust-heading">
