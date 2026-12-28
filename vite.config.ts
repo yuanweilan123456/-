@@ -32,16 +32,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        // 仅拆出纯 ESM 的 Vue 运行时，避免 CJS 文档转换库跨块初始化异常
         manualChunks(id) {
           if (!id.includes('node_modules')) return
           if (id.includes('vue-router') || id.includes('vue-i18n') || id.includes('/vue/')) return 'vendor-vue'
-          if (id.includes('pdfjs-dist')) return 'vendor-pdfjs'
-          if (id.includes('pdf-lib')) return 'vendor-pdflib'
-          if (id.includes('mammoth')) return 'vendor-mammoth'
-          if (id.includes('docx-preview')) return 'vendor-docx-preview'
-          if (id.includes('/docx/')) return 'vendor-docx'
-          if (id.includes('html2canvas-pro')) return 'vendor-html2canvas'
-          if (id.includes('jszip')) return 'vendor-jszip'
         },
       },
     },
